@@ -1,0 +1,130 @@
+---
+title: ClickFix Obfuscated CMD Curl Staging with Decimal IP Address
+id: 7a9f2d41-6b3e-4c88-9c12-118202612191
+status: stable
+description: Detects ClickFix-style command execution chaining variable-obfuscated curl downloads into %TEMP% using decimal IP notation and a for /f loop to execute downloaded commands.
+author: Sentinel-0x / L3 SOC DFIR Lab
+date: 2026/12/19
+references:
+    - Case 2026-12-19_clickfix_framextv
+tags:
+    - attack.execution
+    - attack.t1059.003
+    - attack.t1204.004
+    - attack.defense_evasion
+    - attack.t1027.010
+    - attack.command_and_control
+    - attack.t1105
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_cmd:
+        Image|endswith: '\cmd.exe'
+        CommandLine|contains|all:
+            - 'set '
+            - 'for /f'
+            - 'call %'
+    selection_curl_decimal:
+        Image|endswith: '\curl.exe'
+        CommandLine|contains:
+            - '-sLo'
+            - '-Lo'
+        CommandLine|re: '\b[0-9]{9,10}/'
+    condition: selection_cmd or selection_curl_decimal
+falsepositives:
+    - Rare administrative scripts using decimal IPv4 notation with curl
+level: critical
+---
+title: ClickFix PowerShell Hidden Execution from Temp Directory with Dictionary Obfuscation or WPF Decoy
+id: 9c4e1b08-3d7a-4f22-8e45-228202612192
+status: stable
+description: Detects PowerShell executing hidden scripts from user Temp directory or ScriptBlock 4104 containing WPF Cloudflare decoy (#F38020) combined with VirtualAlloc/CreateThread shellcode loading.
+author: Sentinel-0x / L3 SOC DFIR Lab
+date: 2026/12/19
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.defense_evasion
+    - attack.t1027
+    - attack.t1055
+logsource:
+    product: windows
+    category: ps_script
+    definition: 'Requires PowerShell Script Block Logging (Event ID 4104)'
+detection:
+    selection_nibble_loader:
+        ScriptBlockText|contains|all:
+            - 'CreateDelegate([Func[string, scriptblock]])'
+            - '[Array]::IndexOf('
+            - '-shl'
+            - '-bor'
+    selection_wpf_shellcode:
+        ScriptBlockText|contains|all:
+            - 'PresentationFramework'
+            - 'Windows.Markup.XamlReader'
+            - 'System.Security.Cryptography.Aes'
+            - 'VirtualAlloc'
+            - 'CreateThread'
+    condition: selection_nibble_loader or selection_wpf_shellcode
+falsepositives:
+    - None expected in production environments
+level: critical
+---
+title: PowerShell Dynamic Add-Type C# Compilation (csc.exe) Following Temp Script Execution
+id: 4b2a9e77-8f11-4a09-a103-338202612193
+status: stable
+description: Detects powershell.exe spawning csc.exe to compile temporary C# P/Invoke code (e.g., VirtualAlloc/CreateThread) when launched with hidden window and ExecutionPolicy Bypass.
+author: Sentinel-0x / L3 SOC DFIR Lab
+date: 2026/12/19
+tags:
+    - attack.defense_evasion
+    - attack.t1027.004
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith: '\powershell.exe'
+        Image|endswith: '\csc.exe'
+        ParentCommandLine|contains|all:
+            - '-ep bypass'
+            - '-w h'
+    condition: selection
+falsepositives:
+    - Legitimate automated deployment scripts using hidden PowerShell with Add-Type
+level: high
+---
+title: LegionLoader (Satacom) Hardcoded Vivaldi User-Agent and /nfront.php C2 Beacon
+id: 2e8c5f14-1a9d-4d61-b877-448202612194
+status: stable
+description: Detects HTTP/HTTPS POST requests matching LegionLoader C2 check-in signature (/nfront.php or /nback.php with hardcoded Vivaldi 5.3.2679.68 User-Agent).
+author: Sentinel-0x / L3 SOC DFIR Lab
+date: 2026/12/19
+tags:
+    - attack.command_and_control
+    - attack.t1071.001
+    - attack.t1573.001
+logsource:
+    category: proxy
+detection:
+    selection_ua:
+        c-useragent|contains: 'Chrome/114.0.0.0 Safari/537.36 Vivaldi/5.3.2679.68'
+    selection_uri:
+        cs-method: 'POST'
+        cs-uri-path|endswith:
+            - '/nfront.php'
+            - '/nback.php'
+    selection_domain:
+        c-uri|contains:
+            - 'goldeneggnovato.com'
+            - 'otakumediaconsult.bond'
+            - 'mangatrafficpro.pics'
+            - 'tcliktrc.online'
+            - '94.26.83.182'
+    condition: (selection_ua and selection_uri) or selection_domain
+falsepositives:
+    - Extremely rare legacy Vivaldi 5.3.2679.68 users (released June 2022) if selection_ua is used standalone
+level: critical

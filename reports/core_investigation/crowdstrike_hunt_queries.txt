@@ -1,0 +1,41 @@
+================================================================================
+CROWDSTRIKE FALCON (NEXT-GEN SIEM / LOGSCALE CQL) & IOA DETECTION RULES
+Case: 2026-12-19_clickfix_framextv (ClickFix -> LegionLoader / Satacom)
+================================================================================
+
+--- 1. CrowdStrike Falcon LogScale CQL: ClickFix CMD -> Curl (Decimal IP) -> Hidden PowerShell ---
+#event_simpleName=ProcessRollup2
+| ImageFileName=/\\(cmd|curl|powershell)\.exe$/i
+| (
+    (ImageFileName=/\\cmd\.exe$/i AND CommandLine=/set\s+.*call\s+%.*for\s+\/f/i)
+    OR
+    (ImageFileName=/\\curl\.exe$/i AND CommandLine=/-s?Lo\s+.*\\Temp\\.*\b\d{9,10}\//i)
+    OR
+    (ImageFileName=/\\powershell\.exe$/i AND ParentBaseFileName=/^cmd\.exe$/i AND CommandLine=/-w\s+h.*-nop.*-ep\s+bypass.*-File\s+\S+\.ps1/i)
+  )
+| table([@timestamp, ComputerName, UserName, ParentBaseFileName, ImageFileName, CommandLine, SHA256HashData])
+
+--- 2. CrowdStrike Falcon LogScale CQL: PowerShell Add-Type (csc.exe) + Outbound Raw IP HTTP ---
+#event_simpleName=/^(ProcessRollup2|NetworkConnectIP4)$/
+| (
+    (#event_simpleName=ProcessRollup2 AND ParentBaseFileName=/^powershell\.exe$/i AND ImageFileName=/\\csc\.exe$/i AND CommandLine=/\\AppData\\Local\\Temp\\[a-z0-9]{8}\.cmdline/i)
+    OR
+    (#event_simpleName=NetworkConnectIP4 AND ContextBaseFileName=/^(powershell|curl)\.exe$/i AND RemoteAddressIP4="94.26.83.182")
+  )
+| table([@timestamp, ComputerName, #event_simpleName, ContextBaseFileName, ImageFileName, CommandLine, RemoteAddressIP4, RemotePort])
+
+--- 3. CrowdStrike Falcon LogScale CQL: DNS Hunt for ClickFix TDS & LegionLoader C2 ---
+#event_simpleName=DnsRequest
+| DomainName=/(framextv\.(app|xyz|cc|tech|pro|fun)|d7oc8z3lu6svo\.cloudfront\.net|werefilledwit\.org|dyetcannotc\.org|onsukultinpoint\.org|ukankingwithea\.com|ghabovethec\.info|tcliktrc\.online|mangatrafficpro\.pics|otakumediaconsult\.bond|d3gzvoml0v92ql\.cloudfront\.net|goldeneggnovato\.com)/i
+| groupBy([ComputerName, DomainName, ContextBaseFileName], function=[count(), min(@timestamp), max(@timestamp)])
+
+--- 4. CrowdStrike Falcon LogScale CQL: LegionLoader Direct C2 IP & Non-Browser WinHTTP POST ---
+#event_simpleName=NetworkConnectIP4
+| RemoteAddressIP4="45.155.69.216" OR RemoteAddressIP4="94.26.83.182"
+| table([@timestamp, ComputerName, ContextBaseFileName, RemoteAddressIP4, RemotePort, LocalPort])
+
+--- 5. CrowdStrike Falcon LogScale CQL: LegionLoader Process Injection / Hollowing Hunt ---
+#event_simpleName=ProcessRollup2
+| ImageFileName=/\\(RuntimeBroker|explorer|ilasm|csc|msiexec)\.exe$/i
+| ParentBaseFileName=/^(powershell|cmd|wscript|mshta|rundll32)\.exe$/i
+| table([@timestamp, ComputerName, UserName, ParentBaseFileName, ImageFileName, CommandLine])

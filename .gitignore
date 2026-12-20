@@ -1,0 +1,7 @@
+# Uncompressed volatile memory dumps and temporary files
+*.vmem
+MFT_run1.bin
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store

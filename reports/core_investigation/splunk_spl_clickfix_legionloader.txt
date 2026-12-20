@@ -1,0 +1,82 @@
+================================================================================
+SPLUNK SPL DETECTION & CORRELATION QUERIES (RAW + CIM)
+Case: 2026-12-19_clickfix_framextv (ClickFix -> LegionLoader / Satacom + Stage-7 Chrome ABE)
+Converted from: sigma_clickfix_legionloader.yml + Deep RE Addendum
+================================================================================
+
+--- 1. ClickFix Obfuscated CMD Curl Staging with Decimal IP Address (Sysmon EID 1 / Security 4688) ---
+(index=windows OR index=sysmon) (EventCode=1 OR EventCode=4688)
+(
+    (
+        (Image="*\\cmd.exe" OR New_Process_Name="*\\cmd.exe")
+        (CommandLine="*set *" OR Process_Command_Line="*set *")
+        (CommandLine="*for /f*" OR Process_Command_Line="*for /f*")
+        (CommandLine="*call %*" OR Process_Command_Line="*call %*")
+    )
+    OR
+    (
+        (Image="*\\curl.exe" OR New_Process_Name="*\\curl.exe")
+        (CommandLine="*-sLo*" OR CommandLine="*-Lo*" OR Process_Command_Line="*-sLo*" OR Process_Command_Line="*-Lo*")
+    )
+)
+| eval cmd=coalesce(CommandLine, Process_Command_Line), img=coalesce(Image, New_Process_Name)
+| where like(lower(img), "%\\cmd.exe") OR match(cmd, "\b[0-9]{9,10}/")
+| stats count min(_time) as first_seen max(_time) as last_seen values(ParentImage) as parents values(cmd) as commands by host, User, img
+| convert ctime(first_seen) ctime(last_seen)
+
+--- 1b. Splunk ES CIM Variant (Endpoint.Processes Data Model) ---
+| tstats summariesonly=true count min(_time) as first_seen max(_time) as last_seen
+  from datamodel=Endpoint.Processes
+  where (Processes.process_name="cmd.exe" AND Processes.process="*set *" AND Processes.process="*for /f*" AND Processes.process="*call %*")
+     OR (Processes.process_name="curl.exe" AND (Processes.process="*-sLo*" OR Processes.process="*-Lo*"))
+  by Processes.dest Processes.user Processes.parent_process_name Processes.process_name Processes.process
+| `drop_dm_object_name(Processes)`
+| where process_name="cmd.exe" OR match(process, "\b[0-9]{9,10}/")
+| convert ctime(first_seen) ctime(last_seen)
+
+--- 2. ClickFix PowerShell Dictionary Nibble Loader or WPF CloudTrust Decoy (PS Operational EID 4104) ---
+index=powershell EventCode=4104
+(
+    (ScriptBlockText="*CreateDelegate([Func[string, scriptblock]])*" AND ScriptBlockText="*[Array]::IndexOf(*" AND ScriptBlockText="*-shl*" AND ScriptBlockText="*-bor*")
+    OR
+    (ScriptBlockText="*PresentationFramework*" AND ScriptBlockText="*Windows.Markup.XamlReader*" AND ScriptBlockText="*System.Security.Cryptography.Aes*" AND ScriptBlockText="*VirtualAlloc*" AND ScriptBlockText="*CreateThread*")
+)
+| stats count min(_time) as first_seen max(_time) as last_seen values(Path) as script_paths values(ScriptBlockId) as block_ids by host, UserID
+| convert ctime(first_seen) ctime(last_seen)
+
+--- 3. PowerShell Hidden Bypass Spawning Dynamic Add-Type C# Compiler (csc.exe) ---
+(index=windows OR index=sysmon) EventCode=1
+ParentImage="*\\powershell.exe"
+Image="*\\csc.exe"
+ParentCommandLine="*-ep bypass*"
+ParentCommandLine="*-w h*"
+| stats count min(_time) as first_seen max(_time) as last_seen values(ParentCommandLine) as ps_cmd values(CommandLine) as csc_cmd by host, User
+| convert ctime(first_seen) ctime(last_seen)
+
+--- 4. LegionLoader (Satacom) Hardcoded Vivaldi UA + /nfront.php or /nback.php C2 & TDS Domains (Proxy / Web) ---
+(index=proxy OR index=web OR index=firewall)
+(
+    (
+        http_user_agent="*Chrome/114.0.0.0 Safari/537.36 Vivaldi/5.3.2679.68*"
+        http_method="POST"
+        (uri_path="*/nfront.php*" OR uri_path="*/nback.php*")
+    )
+    OR
+    dest IN ("goldeneggnovato.com", "45.155.69.216", "94.26.83.182", "8v1mow.otakumediaconsult.bond", "otakumediaconsult.bond", "mangatrafficpro.pics", "tcliktrc.online", "framextv.app", "framextv.xyz")
+    OR
+    url IN ("*goldeneggnovato.com*", "*otakumediaconsult.bond*", "*mangatrafficpro.pics*", "*tcliktrc.online*", "*94.26.83.182*", "*45.155.69.216*")
+)
+| stats count min(_time) as first_seen max(_time) as last_seen values(http_method) as methods values(url) as urls values(http_user_agent) as uas by src_ip, user, dest
+| convert ctime(first_seen) ctime(last_seen)
+
+--- 5. [BONUS Deep RE] LegionLoader Stage-7 Chrome ABE Bypass Indicators (Files, Named Pipe, Chrome Access) ---
+(index=sysmon OR index=windows)
+(
+    (EventCode=11 (TargetFilename="*\\Svie24xHm5.png" OR TargetFilename="*\\jaw9Bytr4W.png"))
+    OR
+    (EventCode=10 TargetImage="*\\Google\\Chrome\\Application\\chrome.exe" NOT SourceImage IN ("*\\chrome.exe", "*\\csrss.exe", "*\\svchost.exe", "*\\MsMpEng.exe", "*\\CSFalconService.exe") (GrantedAccess="0x1F0FFF" OR GrantedAccess="0x1FFFFF" OR GrantedAccess="0x143A"))
+    OR
+    (EventCode=17 Image="*\\chrome.exe" PipeName="\\*-*-*-*-*")
+)
+| stats count min(_time) as first_seen max(_time) as last_seen values(EventCode) as eids values(Image) as imgs values(TargetFilename) as files values(PipeName) as pipes by host, User
+| convert ctime(first_seen) ctime(last_seen)

@@ -1,0 +1,48 @@
+case_id,ioc_type,indicator,description,source_category,confidence,mitre_attack,first_observed_utc
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,81891437132876c01de82ec2ee8a8b2fc23ea402639644cb16e664a59aa1e772,lzcod_1736074.js (451481 B) - Ad-Maven site popunder TDS,observed,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,abccd644bd029e7381f329cf5aa99e0397903ee792bb0dc76e103e6fa50a135b,lzcod_1736075.js (210262 B) - Ad-Maven embed popunder TDS,observed,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,e5b1eb9c0ecbf7dad633118e38eb6b4c48304e1cb8228d3f43ae9e38eb358f16,tak.txt (49 B) - Stage-1a CMD launcher command,observed,high,T1059.003,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,bc9b92728a4afc61360c2b36eef1b04c003ddd4f7ebe2020ba77ee4feac1c9b6,J68.ps1 (592016 B) - Stage-1b 16-word dictionary nibble PowerShell loader,observed,high,T1059.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,4a74a0bac6425b478b41dbc7c51cc3a2771622b5cd974619624e4663306806ec,stage2_decoded.ps1 (24844 B) - Stage-2 WPF CloudTrust Auth decoy & AES-256-CBC loader,observed,high,T1059.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,477e29c0b40f67150fd75711c3d652d07f4f11f0bba7577fee609072cfa4d02b,trjtr.bba (8327792 B) - Stage-3 AES-256-CBC encrypted payload blob,observed,high,T1105,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,ce83e829305055ae763a68a3c67efd3b6ffd091fd4900b927b60853bf9dc8c78,stage3_decrypted.bin (8327760 B) - Stage-3 x64 PIC CRC32/XTEA reflective loader,observed,high,T1620,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,fd0590cd5e1c3b206e93e739c258dd7bcd5a9606f2bce958d67e586c46d9111d,stage4_unpacked.exe (8324096 B) - Stage-4 MinGW bloated Threadpool crypter (Routine Viewer Pro),observed,high,T1027.002,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,b4019f735ab09c50ed1f6d9998bd5c4b41700bd9cd19e168efc35c56a0b0943b,stage5_rdx_0x24b85d60000_entryOff_0x0.bin (569344 B) - Stage-5 VMware Anti-VM + CryptoAPI AES-256 + byte-reversal shellcode,observed,high,T1497.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,63256d30bae07111b89ce4f97479f39ead4cb7911cd0ff836b770f247f33ec07,stage6_final_malware.exe (500736 B) - Stage-6 LegionLoader / Satacom / CurlyGate PE64,observed,high,T1071.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_sha256,c318d3e2460fe620db1b618a50067336ec5af3657f3e15fe6b07654cfaed236d,stage7_chrome_abe_shellcode.bin (6640 B) - Embedded Chrome App-Bound Encryption IElevator COM bypass shellcode,observed,high,T1555.003,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_md5,11314b5d5ca4d22a06705a7151c3a5d2,stage3_decrypted.bin MD5,observed,high,T1620,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_md5,0b17706063643e753ef107f5aec4ab74,stage4_unpacked.exe MD5,observed,high,T1027.002,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_md5,ab7d24c7907a6aa7ae997372cb4968a9,stage5_rdx_0x24b85d60000_entryOff_0x0.bin MD5,observed,high,T1497.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,file_md5,bd425a2766a72c154303deee2453c29f,stage6_final_malware.exe (LegionLoader) MD5,observed,high,T1071.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,goldeneggnovato.com,"Stage-6 LegionLoader active C2 domain (POST /nfront.php, /nback.php)",observed,high,T1071.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,8v1mow.otakumediaconsult.bond,ClickFix fake Cloudflare Turnstile lure & clipboard hijacker,observed,high,T1204.004,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,otakumediaconsult.bond,ClickFix lure apex domain,observed,high,T1204.004,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,mangatrafficpro.pics,ClickFix JS XOR TDS redirector (/indexindouble.php?flow_id=44),observed,high,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,tcliktrc.online,Malvertising HTTP 307 redirector (ad_campaign_id=835207),observed,high,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,d3gzvoml0v92ql.cloudfront.net,ClickFix lure image CDN (/cd4e1f567d2c1978.jpeg),observed,high,T1204.004,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,framextv.app,Initial streaming site embedding Ad-Maven popunder TDS,observed,high,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,framextv.xyz,Mirror domain redirecting to framextv.app (urlscan.io),threat_intel_enrichment,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,d7oc8z3lu6svo.cloudfront.net,Ad-Maven popunder script CDN (?lzcod=1736074/1736075),observed,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,werefilledwit.org,Ad-Maven TDS hop 1,observed,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,dyetcannotc.org,Ad-Maven popunder telemetry (/popunder.gif),observed,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,onsukultinpoint.org,Ad-Maven TDS fingerprinting domain,observed,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,ukankingwithea.com,Ad-Maven TDS fingerprinting domain,observed,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,domain,ghabovethec.info,Ad-Maven TDS fingerprinting domain,observed,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,ipv4,45.155.69.216,"Active A record for LegionLoader C2 goldeneggnovato.com (NL-PSB-HOSTING / Rapid Seedbox, NL)",threat_intel_enrichment,high,T1071.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,ipv4,94.26.83.182,"Stage-1 & Stage-3 payload server (decimal 1578783670, AS207043 DEDIK SERVICES LIMITED, DE)",observed,high,T1105,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,ipv4,51.79.84.18,edge1.framextv.app non-Cloudflare OVH edge IP (Certspotter CT),threat_intel_enrichment,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,ipv4,57.129.186.224,"edge2.framextv.app non-Cloudflare OVH edge IP (AS16276, Certspotter CT)",threat_intel_enrichment,medium,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,url,http://94.26.83.182/58?h2p4ME,Stage-1a tak.txt download URL (fetched via decimal IP 1578783670),observed,high,T1105,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,url,http://94.26.83.182/59?h2p4ME,Stage-1b J68.ps1 download URL (fetched via decimal IP 1578783670),observed,high,T1105,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,url,http://94.26.83.182/yrjrs/trjtr.bba,Stage-3 encrypted shellcode download URL,observed,high,T1105,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,url,https://goldeneggnovato.com/nfront.php,Stage-6 LegionLoader primary C2 check-in endpoint,observed,high,T1071.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,url,https://goldeneggnovato.com/nback.php,Stage-6 LegionLoader secondary C2 callback/exfil endpoint (decrypted config),observed,high,T1071.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,url,https://8v1mow.otakumediaconsult.bond/?nIShKtsfcU63S,ClickFix fake Cloudflare landing page URL,observed,high,T1204.004,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,url,https://mangatrafficpro.pics/indexindouble.php?subid=dcj5qrl0mq3c73eccj30&source={source}&flow_id=44,ClickFix JS XOR TDS URL,observed,high,T1189,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,user_agent,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Vivaldi/5.3.2679.68",Hardcoded Stage-6 LegionLoader WinHTTP User-Agent,observed,high,T1071.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,filename,Svie24xHm5.png,Stage-6 decrypted config masqueraded filename,observed,high,T1036.005,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,filename,jaw9Bytr4W.png,Stage-6 decrypted config masqueraded filename,observed,high,T1036.005,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,com_iid,{1BF5208B-295F-4992-B5F4-3A9BB6494838},Chrome IElevator COM IID targeted by Stage-7 ABE bypass shellcode,observed,high,T1555.003,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,sddl_pipe,D:(A;;GA;;;WD),Permissive named-pipe SDDL used by Stage-6/7 Chrome ABE IPC,observed,medium,T1555.003,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,crypto_key,10dda87d124c6c60368b7b814dad0279c3c7f03e86d58df8d9458523b24ea1,Stage-6 LegionLoader 31-byte C2 RC4 key (0x140076490),observed,high,T1573.001,2026-12-19T10:33:02Z
+CASE-2026-12-19-CLICKFIX-FRAMEXTV,crypto_key,01579a9a8e53e206465e9fc8745625b2,Stage-6 16-byte Feistel key for Stage-7 Chrome ABE shellcode (0x140073c28),observed,high,T1140,2026-12-19T10:33:02Z

@@ -1,0 +1,78 @@
+================================================================================
+ELASTIC SECURITY SIEM (ECS KQL & STATEFUL EQL) DETECTION RULES
+Case: 2026-12-19_clickfix_framextv (ClickFix -> LegionLoader / Satacom + Stage-7 Chrome ABE)
+Converted from: sigma_clickfix_legionloader.yml + Deep RE Addendum
+================================================================================
+
+--- 1. KQL: ClickFix Obfuscated CMD Curl Staging with Decimal IP Address ---
+event.category: "process" and event.type: "start" and (
+  (
+    process.name: "cmd.exe" and
+    process.command_line: (*set\ * and *for\ \/f* and *call\ %*)
+  ) or (
+    process.name: "curl.exe" and
+    process.command_line: (*-sLo* or *-Lo*) and
+    process.args: /[0-9]{9,10}\/.*/
+  )
+)
+
+--- 2. KQL: ClickFix PowerShell Dictionary Nibble Loader or WPF CloudTrust Decoy (PS EID 4104) ---
+event.code: "4104" and (
+  (
+    powershell.file.script_block_text: (
+      *"CreateDelegate([Func[string, scriptblock]])"* and
+      *"[Array]::IndexOf("* and
+      *"-shl"* and
+      *"-bor"*
+    )
+  ) or (
+    powershell.file.script_block_text: (
+      *"PresentationFramework"* and
+      *"Windows.Markup.XamlReader"* and
+      *"System.Security.Cryptography.Aes"* and
+      *"VirtualAlloc"* and
+      *"CreateThread"*
+    )
+  )
+)
+
+--- 3. KQL: PowerShell Hidden Bypass Spawning Dynamic Add-Type C# Compiler (csc.exe) ---
+event.category: "process" and event.type: "start" and
+process.parent.name: "powershell.exe" and
+process.name: "csc.exe" and
+process.parent.command_line: (*"-ep bypass"* and *"-w h"*)
+
+--- 4. KQL: LegionLoader (Satacom) Hardcoded Vivaldi UA + /nfront.php or /nback.php C2 & TDS Domains ---
+(
+  http.request.method: "POST" and
+  url.path: ("*/nfront.php" or "*/nback.php") and
+  user_agent.original: *"Chrome/114.0.0.0 Safari/537.36 Vivaldi/5.3.2679.68"*
+) or (
+  dns.question.name: (
+    "goldeneggnovato.com" or "*.otakumediaconsult.bond" or "otakumediaconsult.bond" or
+    "mangatrafficpro.pics" or "tcliktrc.online" or "framextv.app" or "framextv.xyz" or
+    "werefilledwit.org" or "dyetcannotc.org" or "d3gzvoml0v92ql.cloudfront.net"
+  )
+) or (
+  destination.ip: ("45.155.69.216" or "94.26.83.182")
+)
+
+--- 5. [BONUS Deep RE] KQL: LegionLoader Stage-7 Chrome ABE Bypass Artifacts ---
+(
+  event.category: "file" and file.name: ("Svie24xHm5.png" or "jaw9Bytr4W.png")
+) or (
+  event.code: "17" and process.name: "chrome.exe" and
+  winlog.event_data.PipeName: /\\[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}/
+)
+
+--- 6. Stateful EQL Sequence Rule: Full ClickFix Execution Chain (cmd -> curl decimal IP -> hidden PS -> csc) ---
+sequence by host.id with maxspan=2m
+  [process where event.type == "start" and process.name : "curl.exe" and
+   process.parent.name : "cmd.exe" and
+   process.command_line : ("*-sLo*", "*-Lo*") and
+   process.command_line regex~ ".*\\b[0-9]{9,10}/.*"]
+  [process where event.type == "start" and process.name : "powershell.exe" and
+   process.parent.name : "cmd.exe" and
+   process.command_line : "*-ep bypass*" and process.command_line : "*-w h*"]
+  [process where event.type == "start" and process.name : "csc.exe" and
+   process.parent.name : "powershell.exe"]
