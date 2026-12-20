@@ -63,3 +63,4 @@
 | [reports/gap_closure_addenda/](reports/gap_closure_addenda/) | Phase 12 ([GAP_CLOSURE_PHASE12_REPORT.md](reports/gap_closure_addenda/GAP_CLOSURE_PHASE12_REPORT.md)) & Phase 13 ([GAP_CLOSURE_PHASE13_REPORT.md](reports/gap_closure_addenda/GAP_CLOSURE_PHASE13_REPORT.md)) technical addenda documenting `$MFT`, `$UsnJrnl`, `RunMRU`, `Prefetch`, live RWX `malfind`, TinyGo WASM, passive OSINT pivots, and System32 YARA benchmark. |
 | [concepts/](concepts/) | Synthesized knowledge-base notes: [ClickFix (`T1204.004`)](concepts/clickfix-social-engineering-technique.md), [LegionLoader & Chrome ABE](concepts/legionloader-satacom-curlygate.md), [IOC & Detection Reference](concepts/clickfix-framextv-ioc-and-detections.md), and [Case Synthesis](concepts/case-clickfix-framextv-legionloader.md). |
 | [LICENSE](LICENSE) | MIT License permitting open reuse of detection rules, queries, scripts, and reporting structure. |
+
